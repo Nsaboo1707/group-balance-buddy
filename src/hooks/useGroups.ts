@@ -12,13 +12,21 @@ export function useGroups() {
     useEffect(() => {
         if (!user) return;
 
-        const q = query(
-            collection(db, 'groups'),
-            or(
-                where('createdBy', '==', user.uid),
-                where('memberEmails', 'array-contains', user.email)
-            )
-        );
+        let q;
+        if (user.email) {
+            q = query(
+                collection(db, 'groups'),
+                or(
+                    where('createdBy', '==', user.uid),
+                    where('memberEmails', 'array-contains', user.email)
+                )
+            );
+        } else {
+            q = query(
+                collection(db, 'groups'),
+                where('createdBy', '==', user.uid)
+            );
+        }
 
         const unsubscribe = onSnapshot(q, (snapshot) => {
             const g = snapshot.docs.map(doc => {
