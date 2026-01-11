@@ -45,7 +45,7 @@ export function ActivityFeed({ groups, userId, userEmail }: ActivityFeedProps) {
             <CardHeader className="pb-4 pt-8 px-8">
                 <CardTitle className="text-lg font-black flex items-center gap-2">
                     <Wallet className="w-5 h-5 text-primary" />
-                    MY ACTIVITY
+                    MY ACTIVITIES
                 </CardTitle>
             </CardHeader>
             <CardContent className="px-0 pb-0">

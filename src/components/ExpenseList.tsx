@@ -110,22 +110,31 @@ export function ExpenseList({ expenses, members, onEdit, onRemove }: ExpenseList
                   </div>
                 </div>
                 <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-all scale-95 group-hover:scale-100">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-9 w-9 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-xl transition-all"
-                    onClick={() => onEdit(expense)}
-                  >
-                    <Pencil className="w-4 h-4" />
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-9 w-9 text-muted-foreground hover:text-destructive hover:bg-destructive/5 rounded-xl transition-all"
-                    onClick={() => onRemove(expense.id)}
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </Button>
+                  {expense.type !== 'settlement' && (
+                    <>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-9 w-9 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-xl transition-all"
+                        onClick={() => onEdit(expense)}
+                      >
+                        <Pencil className="w-4 h-4" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-9 w-9 text-muted-foreground hover:text-destructive hover:bg-destructive/5 rounded-xl transition-all"
+                        onClick={() => onRemove(expense.id)}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    </>
+                  )}
+                  {expense.type === 'settlement' && (
+                    <div className="px-3 py-1 bg-muted/50 rounded-lg border border-border/50 text-[10px] font-bold text-muted-foreground uppercase tracking-wider select-none">
+                      Settled
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
